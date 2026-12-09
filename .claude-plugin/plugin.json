@@ -1,7 +1,7 @@
 {
   "name": "school-hwpx-form",
   "description": "학교·기관의 한글 양식(.hwpx/.hwp)을 모양은 그대로 두고 내용만 바꾸거나 채우는 스킬. 가정통신문, 공문, 평가계획서, 신청서, 상장 등.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {"name": "WEB-0"},
   "homepage": "https://github.com/WEB-0/school-hwpx-form",
   "repository": "https://github.com/WEB-0/school-hwpx-form",

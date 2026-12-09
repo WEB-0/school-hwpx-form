@@ -39,6 +39,7 @@ Python 3.10+)를 쓴다. 네트워크는 쓰지 않는다.
 from __future__ import annotations
 
 import argparse
+import atexit
 import contextlib
 import copy
 import csv
@@ -3472,13 +3473,36 @@ def check_merged(form: str, merged: str, parts: list, restarts: int = 0) -> bool
 
 # ---------------------------------------------------------------- 명령: convert
 
+ENGINE_BUNDLE = "python-hwpx.zip"  # 경량판: engine/ 안의 엔진 파일들을 하나로 묶은 것(내용은 같다)
+_engine_unpacked = None
+
+
+def unpack_engine(bundle: str) -> str:
+    """경량판의 엔진 묶음을 임시 폴더에 풀고 그 폴더를 돌려준다. 프로그램이 끝나면 지운다(스킬 폴더는 건드리지 않는다)."""
+    global _engine_unpacked
+    if _engine_unpacked is None:
+        with zipfile.ZipFile(bundle) as z:
+            for name in z.namelist():
+                parts = name.replace("\\", "/").split("/")
+                if name.startswith("/") or ".." in parts or ":" in name:
+                    raise RuntimeError("엔진 묶음에 수상한 경로가 있습니다.")
+            tmp = tempfile.mkdtemp(prefix="hwpx_engine_")
+            atexit.register(shutil.rmtree, tmp, True)
+            z.extractall(tmp)
+        _engine_unpacked = tmp
+    return _engine_unpacked
+
+
 def load_engine():
-    here = os.path.dirname(os.path.abspath(__file__))
-    eng = os.path.normpath(os.path.join(here, "..", "engine"))
-    if os.path.isdir(eng) and eng not in sys.path:
-        sys.path.insert(0, eng)
     if sys.version_info < (3, 10):
         raise RuntimeError("python-hwpx 엔진은 Python 3.10 이상이 필요합니다.")
+    here = os.path.dirname(os.path.abspath(__file__))
+    eng = os.path.normpath(os.path.join(here, "..", "engine"))
+    bundle = os.path.join(eng, ENGINE_BUNDLE)
+    if not os.path.isdir(os.path.join(eng, "hwpx")) and os.path.isfile(bundle):
+        eng = unpack_engine(bundle)
+    if os.path.isdir(eng) and eng not in sys.path:
+        sys.path.insert(0, eng)
     import hwpx  # noqa: E402
     return hwpx
 

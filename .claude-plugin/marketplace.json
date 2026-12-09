@@ -7,7 +7,7 @@
       "name": "school-hwpx-form",
       "source": "./",
       "description": "학교 한글 양식(.hwpx/.hwp)을 모양은 그대로 두고 내용만 바꾸기",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT"
     }
   ]

@@ -9,7 +9,7 @@ Copyright (c) 2026 school-hwpx-form contributors
 함께 넣은 소프트웨어
 - python-hwpx 7.3.0 — https://github.com/airmang/python-hwpx
   Copyright 2025-2026 airmang. Apache License, Version 2.0.
-  위치: skills/school-hwpx-form/engine/hwpx/ (배포 zip에서는 engine/hwpx/)
+  위치: skills/school-hwpx-form/engine/hwpx/ (배포 zip에서는 engine/hwpx/, 경량판 zip에서는 engine/python-hwpx.zip 하나로 묶여 있다)
   PyPI에 올라온 공식 wheel의 내용을 고치지 않고 그대로 넣었다(출처·해시: engine/VENDOR.md).
   .hwp → .hwpx 변환과, 결과 파일의 열기·규격 검사에 쓴다.
   라이선스 전문과 고지(NOTICE) 원문: engine/python_hwpx-7.3.0.dist-info/licenses/

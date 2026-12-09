@@ -1,17 +1,16 @@
 name: release
 
-# 릴리스 만드는 방법 두 가지(어느 쪽이든 시험을 돌린 뒤 school-hwpx-form.zip을 붙인다):
-#  1) Actions 탭 → release → Run workflow 에서 태그 이름(v1.0.0)을 적고 실행한다.
-#  2) v1.0.0 같은 태그를 올린다(git push origin v1.0.0, 또는 GitHub의 Releases 화면에서 새 태그로 릴리스 만들기).
+# 릴리스 만드는 방법 두 가지(어느 쪽이든 시험을 돌린 뒤 기본판·경량판 zip을 붙인다):
+#  1) Actions 탭 → release → Run workflow 에서 태그 이름(v1.1.0)을 적고 실행한다.
+#  2) v1.1.0 같은 태그를 올린다(git push origin v1.1.0, 또는 GitHub의 Releases 화면에서 새 태그로 릴리스 만들기).
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:
-        description: "릴리스 태그 (예: v1.0.0)"
+        description: "릴리스 태그 (예: v1.1.0)"
         required: true
-        default: "v1.0.0"
 
 permissions:
   contents: write
@@ -33,10 +32,11 @@ jobs:
           TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
           if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "태그 이름은 v1.0.0 같은 모양이어야 합니다: $TAG"; exit 1
+            echo "태그 이름은 v1.1.0 같은 모양이어야 합니다: $TAG"; exit 1
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/school-hwpx-form.zip --clobber
+            gh release upload "$TAG" dist/school-hwpx-form.zip dist/school-hwpx-form-lite.zip --clobber
           else
-            gh release create "$TAG" dist/school-hwpx-form.zip --title "$TAG" --generate-notes --target "$GITHUB_SHA"
+            gh release create "$TAG" dist/school-hwpx-form.zip dist/school-hwpx-form-lite.zip \
+              --title "$TAG" --generate-notes --target "$GITHUB_SHA"
           fi

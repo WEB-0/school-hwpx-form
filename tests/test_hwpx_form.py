@@ -533,6 +533,87 @@ class PathsAndCliTest(Case):
             self.assertNotIn(word, src)
 
 
+def build_tool():
+    """tools/build_zip.py를 모듈로 불러온다."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_zip", os.path.join(HERE, "..", "tools", "build_zip.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class LiteZipTest(Case):
+    """경량판 zip: 엔진 파일 200여 개를 하나로 묶어, 파일 수 제한이 있는 곳에도 올릴 수 있게 한 것."""
+
+    def build(self, name="dist"):
+        made = build_tool().build(self.path(name))
+        return made["full"][0], made["lite"][0]
+
+    def test_lite_zip_is_small_and_holds_the_same_skill(self):
+        full_path, lite_path = self.build()
+        with zipfile.ZipFile(full_path) as full, zipfile.ZipFile(lite_path) as lite:
+            self.assertGreater(len(full.namelist()), 50)
+            self.assertLessEqual(len(lite.namelist()), 15)          # 업로드 제한(50개)보다 넉넉히 적다
+            bundle = "school-hwpx-form/engine/" + H.ENGINE_BUNDLE   # 도구가 찾는 이름과 같아야 한다
+            self.assertIn(bundle, lite.namelist())
+            for name in lite.namelist():                            # 묶음 말고는 기본판과 한 글자도 다르지 않다
+                if name != bundle:
+                    self.assertEqual(lite.read(name), full.read(name), name)
+            outside = [n for n in full.namelist() if "/engine/" not in n]
+            self.assertEqual([n for n in outside if n not in lite.namelist()], [])
+            with zipfile.ZipFile(io.BytesIO(lite.read(bundle))) as inner:   # 묶음 안 = 기본판의 engine/ 파일들
+                packed = {n: inner.read(n) for n in inner.namelist()}
+            engine = {n.split("/engine/", 1)[1]: full.read(n) for n in full.namelist()
+                      if "/engine/" in n and not n.endswith("/VENDOR.md")}
+            self.assertEqual(packed, engine)
+            self.assertIn("hwpx/__init__.py", packed)
+        again_full, again_lite = self.build("dist2")                # 같은 내용이면 늘 같은 zip
+        self.assertEqual((sha(full_path), sha(lite_path)), (sha(again_full), sha(again_lite)))
+
+    @unittest.skipUnless(ENGINE, "python-hwpx 엔진은 Python 3.10 이상에서만 돈다")
+    def test_lite_zip_runs_like_the_full_one(self):
+        _, lite_path = self.build()
+        with zipfile.ZipFile(lite_path) as z:
+            z.extractall(self.path("skill"))
+        script = os.path.join(self.path("skill"), "school-hwpx-form", "scripts", "hwpx_form.py")
+        listing = lambda: sorted(os.path.join(b, n) for b, _, names in os.walk(self.path("skill")) for n in names)
+        before = listing()
+        os.makedirs(self.path("tmp"))
+        env = dict(os.environ, TMPDIR=self.path("tmp"), TEMP=self.path("tmp"), TMP=self.path("tmp"))
+        env.pop("PYTHONPATH", None)
+
+        def lite(*argv):
+            r = subprocess.run([sys.executable, script] + [str(a) for a in argv],
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+            return r.returncode, r.stdout.decode("utf-8"), r.stderr.decode("utf-8", "replace")
+
+        code, out, err = lite("convert", os.path.join(FIX, "notice.hwp"), "-o", self.path("lite.hwpx"))
+        self.assertEqual(code, 0, out + err)
+        code, out, err = run("convert", os.path.join(FIX, "notice.hwp"), "-o", self.path("full.hwpx"))
+        self.assertEqual(code, 0, out + err)
+        self.assertEqual(sha(self.path("lite.hwpx")), sha(self.path("full.hwpx")))   # 기본판과 같은 결과
+        vals = self.values({"replace": {"2025": "2026"}})
+        code, out, err = lite("fill", os.path.join(FIX, "notice.hwpx"), vals, "-o", self.path("o.hwpx"))
+        self.assertEqual(code, 0, out + err)
+        self.assertIn("✓ 열기 시험: python-hwpx로 정상 열림", out)
+        self.assertEqual(listing(), before)                    # 스킬 폴더에는 아무것도 생기지 않는다
+        self.assertEqual(os.listdir(self.path("tmp")), [])     # 임시로 푼 엔진은 끝나면 지워진다
+
+    def test_engine_bundle_with_odd_paths_is_refused(self):
+        bad = self.path("bad.zip")
+        with zipfile.ZipFile(bad, "w") as z:
+            z.writestr("../outside.py", "x = 1")
+        saved = H._engine_unpacked
+        H._engine_unpacked = None
+        try:
+            with self.assertRaises(RuntimeError):
+                H.unpack_engine(bad)
+            self.assertIsNone(H._engine_unpacked)
+        finally:
+            H._engine_unpacked = saved
+        self.assertFalse(os.path.exists(os.path.join(os.path.dirname(bad), "..", "outside.py")))
+
+
 @unittest.skipUnless(ENGINE, "python-hwpx 엔진은 Python 3.10 이상에서만 돈다")
 class EngineTest(Case):
     def test_convert_hwp(self):

@@ -12,6 +12,9 @@
 | 뺀 것 | `dist-info`의 `RECORD`, `WHEEL`, `entry_points.txt`, `top_level.txt`(설치용 파일) |
 | 필요한 것 | Python 3.10 이상, `lxml`(4.9 이상 7 미만) |
 
+경량판(`school-hwpx-form-lite.zip`)에서는 위의 파일들이 `python-hwpx.zip` 하나로 묶여 있다(내용은 같다).
+도구가 필요할 때 임시 폴더에 풀어 쓰고, 끝나면 지운다. 라이선스 전문은 묶음 밖에도 그대로 둔다.
+
 쓰는 곳(`scripts/hwpx_form.py`)
 - `convert`: `.hwp → .hwpx` 변환(`HwpxDocument.open` → `save`)
 - `fill`·`check`·`many`: 결과 파일 열기 시험과 규격 검사

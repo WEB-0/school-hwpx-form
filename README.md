@@ -21,6 +21,10 @@
 **[school-hwpx-form.zip 내려받기](https://github.com/WEB-0/school-hwpx-form/releases/latest/download/school-hwpx-form.zip)**
 — 압축을 풀면 `school-hwpx-form/` 폴더 하나가 나옵니다. 스킬 업로드에는 zip 파일을 그대로 씁니다.
 
+**[경량판 school-hwpx-form-lite.zip](https://github.com/WEB-0/school-hwpx-form/releases/latest/download/school-hwpx-form-lite.zip)**
+— 업로드할 때 "파일 수가 너무 많다"(예: 50개 제한)고 나오는 곳에서 씁니다. 기능과 내용은 같고, 파일 200여 개인 엔진(python-hwpx)을
+`engine/python-hwpx.zip` 하나로 묶어 파일이 10개입니다. 도구가 필요할 때 임시 폴더에 풀어 쓰고 끝나면 지웁니다.
+
 ## 설치
 
 아래는 2026년 12월에 각 서비스의 공식 안내를 보고 정리한 것입니다. 메뉴 이름과 요금제 조건은 자주 바뀌니,
@@ -137,7 +141,7 @@ python3 S many 상장양식.hwpx values.json 명단.csv -o 결과폴더 --merge 
 ## 저장소 구성(고쳐 쓰려는 분께)
 
 ```
-skills/school-hwpx-form/      배포되는 스킬(zip에 들어가는 것은 이 폴더뿐)
+skills/school-hwpx-form/      배포되는 스킬(zip에 들어가는 것은 이 폴더뿐. 경량판은 engine/만 파일 하나로 묶는다)
 ├── SKILL.md                  AI가 읽는 작업 지침
 ├── scripts/hwpx_form.py      양식 분석·채우기·점검 도구(파일 하나)
 ├── references/               표기 요령, 작업 예시
@@ -158,10 +162,11 @@ python -m unittest discover -s tests -v
 python tools/build_zip.py
 ```
 
-- 시험 126개가 명령 다섯 가지, 까다로운 양식(누름틀, 칸 안의 표, 쪽 나누기, 링크), 잘못된 입력, 일부러 망가뜨린 파일을
+- 시험 129개가 명령 다섯 가지, 까다로운 양식(누름틀, 칸 안의 표, 쪽 나누기, 링크), 잘못된 입력, 일부러 망가뜨린 파일을
   점검이 잡아내는지를 확인합니다. Python 3.10 미만에서는 엔진이 필요한 시험 4개를 건너뜁니다.
-- 릴리스는 GitHub의 Actions 탭 → release → **Run workflow**에서 태그 이름(`v1.0.0`)을 적어 실행하면 만들어집니다.
-  `v1.0.0` 같은 태그를 직접 올려도 됩니다. 어느 쪽이든 시험을 돌린 뒤 zip을 붙인 릴리스가 생깁니다.
+- `python tools/build_zip.py`는 `dist/`에 기본판과 경량판 zip을 함께 만듭니다.
+- 릴리스는 GitHub의 Actions 탭 → release → **Run workflow**에서 태그 이름(`v1.1.0`)을 적어 실행하면 만들어집니다.
+  `v1.1.0` 같은 태그를 직접 올려도 됩니다. 어느 쪽이든 시험을 돌린 뒤 zip 두 개를 붙인 릴리스가 생깁니다.
 - python-hwpx를 새 버전으로 바꾸려면 `python tools/update_engine.py 7.4.0`처럼 실행한 뒤 시험을 다시 돌립니다.
 - 저장소를 복사(fork)해 쓰려면 `python tools/set_repo.py 내깃허브아이디`로 문서와 설정의 주소를 한 번에 바꿉니다.
 
