@@ -18,17 +18,19 @@
 
 ## 받기
 
-**[school-hwpx-form.zip 내려받기](https://github.com/WEB-0/school-hwpx-form/releases/latest/download/school-hwpx-form.zip)**
-— 압축을 풀면 `school-hwpx-form/` 폴더 하나가 나옵니다. 스킬 업로드에는 zip 파일을 그대로 씁니다.
+| 내려받기 | 파일 수 | 이런 때 |
+|---|---|---|
+| **[school-hwpx-form.zip](https://github.com/WEB-0/school-hwpx-form/releases/latest/download/school-hwpx-form.zip)** (기본판) | 217개 | 대부분의 경우 |
+| **[school-hwpx-form-lite.zip](https://github.com/WEB-0/school-hwpx-form/releases/latest/download/school-hwpx-form-lite.zip)** (경량판) | 10개 | 스킬을 올릴 때 "ZIP 파일 수 50개 초과"처럼 **파일 수 제한**에 걸리는 곳 |
 
-**[경량판 school-hwpx-form-lite.zip](https://github.com/WEB-0/school-hwpx-form/releases/latest/download/school-hwpx-form-lite.zip)**
-— 업로드할 때 "파일 수가 너무 많다"(예: 50개 제한)고 나오는 곳에서 씁니다. 기능과 내용은 같고, 파일 200여 개인 엔진(python-hwpx)을
-`engine/python-hwpx.zip` 하나로 묶어 파일이 10개입니다. 도구가 필요할 때 임시 폴더에 풀어 쓰고 끝나면 지웁니다.
+- 어느 쪽이든 압축을 풀면 `school-hwpx-form/` 폴더 하나가 나옵니다. 스킬 업로드에는 zip 파일을 그대로 씁니다.
+- 두 파일의 기능과 내용은 같습니다. 경량판은 파일 200여 개인 엔진(python-hwpx)을 `engine/python-hwpx.zip` 하나로 묶은 것이고,
+  도구가 필요할 때 임시 폴더에 풀어 쓰고 끝나면 지웁니다.
 
 ## 설치
 
 아래는 2026년 12월에 각 서비스의 공식 안내를 보고 정리한 것입니다. 메뉴 이름과 요금제 조건은 자주 바뀌니,
-다르면 그 서비스의 "스킬(Skills)" 메뉴를 찾으세요.
+다르면 그 서비스의 "스킬(Skills)" 메뉴를 찾으세요. 올릴 때 파일 수 제한 오류가 나오면 **경량판** zip을 올리세요.
 
 | 쓰는 곳 | 설치 방법 |
 |---|---|
