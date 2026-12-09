@@ -29,4 +29,4 @@
 
 그 밖에
 - python-hwpx 7.3.0을 함께 넣었다(`engine/`, Apache-2.0).
-- 자동 시험 125개(직접 만든 양식). GitHub Actions에서 Python 3.8·3.10·3.13과 Windows·macOS로 돌리도록 해 두었다.
+- 자동 시험 126개(직접 만든 양식). GitHub Actions에서 Python 3.8·3.10·3.13과 Windows·macOS로 돌리도록 해 두었다.

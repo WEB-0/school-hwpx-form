@@ -158,7 +158,7 @@ python -m unittest discover -s tests -v
 python tools/build_zip.py
 ```
 
-- 시험 125개가 명령 다섯 가지, 까다로운 양식(누름틀, 칸 안의 표, 쪽 나누기, 링크), 잘못된 입력, 일부러 망가뜨린 파일을
+- 시험 126개가 명령 다섯 가지, 까다로운 양식(누름틀, 칸 안의 표, 쪽 나누기, 링크), 잘못된 입력, 일부러 망가뜨린 파일을
   점검이 잡아내는지를 확인합니다. Python 3.10 미만에서는 엔진이 필요한 시험 4개를 건너뜁니다.
 - `v1.0.0` 같은 태그를 올리면 GitHub Actions가 시험을 돌린 뒤 zip을 붙인 릴리스를 만듭니다.
 - python-hwpx를 새 버전으로 바꾸려면 `python tools/update_engine.py 7.4.0`처럼 실행한 뒤 시험을 다시 돌립니다.

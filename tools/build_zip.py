@@ -10,6 +10,12 @@ import os
 import sys
 import zipfile
 
+for _stream in (sys.stdout, sys.stderr):  # 한글을 못 찍는 화면(영어 윈도우 등)에서도 안내가 깨지지 않게
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+    except (AttributeError, ValueError):
+        pass
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = "school-hwpx-form"
 SRC = os.path.join(ROOT, "skills", NAME)

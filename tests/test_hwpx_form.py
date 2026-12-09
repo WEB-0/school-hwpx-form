@@ -510,6 +510,22 @@ class PathsAndCliTest(Case):
                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
         self.assertEqual(r.returncode, 2)
 
+    def test_repo_tools_print_korean_on_any_console(self):
+        """영어 윈도우(cp1252)처럼 한글을 못 찍는 화면에서도 저장소 도구가 안내를 찍다가 멈추지 않는다."""
+        env = dict(os.environ, PYTHONIOENCODING="ascii", PYTHONUTF8="0")
+        tools = os.path.join(HERE, "..", "tools")
+        r = subprocess.run([sys.executable, os.path.join(tools, "build_zip.py")],
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+        self.assertEqual(r.returncode, 0, r.stderr.decode("utf-8", "replace"))
+        self.assertIn("개 파일", r.stdout.decode("utf-8"))
+        for name in ("set_repo.py", "update_engine.py"):      # 인자 없이 부르면 사용법만 보여 주고 끝난다
+            r = subprocess.run([sys.executable, os.path.join(tools, name)],
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
+            err = r.stderr.decode("utf-8", "replace")
+            self.assertNotEqual(r.returncode, 0, name)
+            self.assertNotIn("Traceback", err, name)
+            self.assertIn("python tools/" + name, err, name)
+
     def test_script_does_not_touch_the_network_modules(self):
         with open(SCRIPT, encoding="utf-8") as f:
             src = f.read()
