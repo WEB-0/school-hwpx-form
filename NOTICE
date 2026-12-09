@@ -1,0 +1,26 @@
+school-hwpx-form
+Copyright (c) 2026 school-hwpx-form contributors
+
+이 저장소(배포 파일 포함)의 라이선스
+- 아래 "함께 넣은 소프트웨어"를 뺀 모든 파일(SKILL.md, scripts/, references/, tests/, tools/, 문서)은
+  MIT License를 따른다(LICENSE).
+- skills/school-hwpx-form/engine/ 은 Apache License 2.0을 따른다(아래).
+
+함께 넣은 소프트웨어
+- python-hwpx 7.3.0 — https://github.com/airmang/python-hwpx
+  Copyright 2025-2026 airmang. Apache License, Version 2.0.
+  위치: skills/school-hwpx-form/engine/hwpx/ (배포 zip에서는 engine/hwpx/)
+  PyPI에 올라온 공식 wheel의 내용을 고치지 않고 그대로 넣었다(출처·해시: engine/VENDOR.md).
+  .hwp → .hwpx 변환과, 결과 파일의 열기·규격 검사에 쓴다.
+  라이선스 전문과 고지(NOTICE) 원문: engine/python_hwpx-7.3.0.dist-info/licenses/
+
+참고한 것(코드는 들어 있지 않음)
+- Canine89/hwpxskill — https://github.com/Canine89/hwpxskill
+  "양식을 분석하고, 내용만 바꾸고, 원본과 비교해 점검한다"는 작업 흐름의 아이디어.
+  이 저장소의 코드는 그 프로젝트의 코드를 옮기거나 고쳐 쓴 것이 아니라 새로 작성한 것이다.
+- airmang/python-hwpx, airmang/hwpx-plugins 의 공개 문서
+  한글 프로그램의 동작(줄 배치 캐시, 글자 모양 번호가 목록 위치를 가리키는 점 등)에 관한 정리.
+
+상표
+"한글", "HWP", "HWPX"는 (주)한글과컴퓨터의 상표 또는 그 회사가 정한 문서 형식의 이름이다.
+이 프로젝트는 한글과컴퓨터와 관계없는 비공식 도구다.

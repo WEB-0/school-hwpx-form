@@ -1,0 +1,6 @@
+# 줄 끝은 어디서나 LF로 둔다(윈도우에서 받아도 시험과 zip 결과가 같도록). 한글 파일과 그림은 손대지 않는다.
+* text=auto eol=lf
+*.hwpx binary
+*.hwp binary
+*.png binary
+*.zip binary

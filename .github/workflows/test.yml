@@ -1,0 +1,28 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, python: "3.8"}     # 스크립트가 도는 가장 낮은 버전(엔진 시험은 건너뜀)
+          - {os: ubuntu-latest, python: "3.10"}   # 엔진(python-hwpx)이 도는 가장 낮은 버전
+          - {os: ubuntu-latest, python: "3.13"}
+          - {os: windows-latest, python: "3.12"}
+          - {os: macos-latest, python: "3.12"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install lxml
+      - run: python -m unittest discover -s tests -v
+      - run: python tools/build_zip.py
