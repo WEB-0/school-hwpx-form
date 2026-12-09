@@ -160,7 +160,8 @@ python tools/build_zip.py
 
 - 시험 126개가 명령 다섯 가지, 까다로운 양식(누름틀, 칸 안의 표, 쪽 나누기, 링크), 잘못된 입력, 일부러 망가뜨린 파일을
   점검이 잡아내는지를 확인합니다. Python 3.10 미만에서는 엔진이 필요한 시험 4개를 건너뜁니다.
-- `v1.0.0` 같은 태그를 올리면 GitHub Actions가 시험을 돌린 뒤 zip을 붙인 릴리스를 만듭니다.
+- 릴리스는 GitHub의 Actions 탭 → release → **Run workflow**에서 태그 이름(`v1.0.0`)을 적어 실행하면 만들어집니다.
+  `v1.0.0` 같은 태그를 직접 올려도 됩니다. 어느 쪽이든 시험을 돌린 뒤 zip을 붙인 릴리스가 생깁니다.
 - python-hwpx를 새 버전으로 바꾸려면 `python tools/update_engine.py 7.4.0`처럼 실행한 뒤 시험을 다시 돌립니다.
 - 저장소를 복사(fork)해 쓰려면 `python tools/set_repo.py 내깃허브아이디`로 문서와 설정의 주소를 한 번에 바꿉니다.
 
